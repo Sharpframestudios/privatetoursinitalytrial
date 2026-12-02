@@ -1,0 +1,359 @@
+/* ===== journal-home.css (review/src/css/journal-home.css) ===== */
+/* The Journal on the homepage (#journal). The book itself and its reader are assets/journal.css, the same stylesheet the
+   Journal's own pages use (review/sections/journal-home.js links it, with the script). Here is only what belongs to this
+   section of this page: its place, and (2026-10-12) its ground and the colour of everything that stands outside the book.
+   Every rule hangs on .jb.jb-home, one class more than the book's own rules: it wins over them wherever the two files
+   stand, and it can never reach the Journal's own pages or a story's page (they are .jb.art and .reader-static).
+   Nothing of the book itself is changed, and no variable of its palette is set: the leather, the gold, the leaves, the
+   ribbon, the photographs and the ink on the pages are what they were. One thing of the book's is said again here: the
+   shadow it casts on the ground (see THE BOOK'S SHADOW), because the ground is now light.
+
+   THE GROUND: a light reading room with blue at its edges. Ivory, finely fibred paper down the middle, behind the heading,
+   under the book and behind the controls; the page's one blue as pigment at both sides (--story-map-blue, the chart's
+   ocean ink: review/sections/journal-home.js sets it from review/sections/story-ground.json, and review/scenarios/
+   redesign-journal-bake-ground.js brought the supplied pictures' pigment to it). The old sea, its navy and its colour
+   layer are gone from this section: the two layers below replace the book's ::before whole, and nothing darkens them.
+   It is the section's own surface, under everything, and takes no touch.
+   The picture is never fitted by "cover" (that would push the pigment in under the words on one screen and lose it off
+   the edge on another), never repeated and never stretched out of shape. It is laid twice at its own proportions, each
+   copy let go towards the other through a soft mask, over the paper's own colour:
+     a screen wider than tall   the wide picture, as tall as the section: its left side from the left edge, its right
+                                side from the right edge. A wider section only has more paper between them
+     an upright screen          the upright picture, as wide as the section: its head from the top, its foot from the
+                                bottom. A taller section only has more of the same edges, never a join */
+.jb-home{scroll-margin-top:0}
+/* (2026-11-12, the all-blue page: review/redesign-2026-10-10/refs/all-blue-sea/) The ground under the Journal is Carmine's
+   dark sea now (the page's one ground, page-ground.css, with the painterly blue at both sides), so the words and the
+   controls outside the book are light, as the book's own rules have them for a dark ground (assets/journal.css): ivory
+   words, antique-gold lines, the chosen filter filled with gold as the approved reference shows it. Without the
+   page's ground (before the script) the section is a plain deep navy. The book itself is untouched. */
+.jb.jb-home{--jh-ink:#f3e8d2;--jh-ink-2:rgba(243,232,210,.8);--jh-ink-3:rgba(243,232,210,.62);--jh-brass:#d8bd84;--jh-gold:#c9a968;--jh-paper:var(--navy-800,#061b28);--jh-blue:var(--story-map-blue,#0b243d);--jh-on:#0b1d2c;
+  background-color:var(--jh-paper);color:var(--jh-ink)}
+/* (2026-10-12) The section paints no ground of its own once the page's one ground is laid under it (page-ground.css,
+   "pg-on"): the two masked pictures that were here, each fitted to this section alone, met the reviews above and the FAQ
+   below at a different width and a different place. Until then, and without the script, it is this plain navy.
+   The Journal's own page ground (journal.css draws the dark sea on .jb::before, for its own pages) is not drawn here. */
+.jb.jb-home::before,.jb.jb-home::after{content:none}
+
+/* THE BOOK'S SHADOW on the ground: the binding's own layers exactly as assets/journal.css has them; the cast shadow
+   keeps the shape it had on the ivory (close to the boards, never a wide cloud: on the sea a wide one would read as a
+   dark box round the book), in the sea's own deep navy-black instead of the warm brown it had on paper. */
+.jb.jb-home .book-cover{box-shadow:inset 0 1px 0 rgba(255,232,190,.26),inset 0 0 0 1px rgba(30,16,6,.9),0 2px 0 #86633c,0 3px 0 #553519,0 6px 0 #341f0f,0 8px 0 #1a0f08,0 40px 56px -34px rgba(1,9,16,.62),0 16px 24px -14px rgba(1,9,16,.5)}
+
+/* THE WORDS AND THE CONTROLS OUTSIDE THE BOOK, every state of each. No glow on any of them. */
+.jb.jb-home .jb-kicker{color:var(--jh-brass)}
+.jb.jb-home .jb-title{color:var(--jh-ink)}
+.jb.jb-home .jb-lede{color:var(--jh-ink-2)}
+/* the filters: ivory words in a thin gold line over a little of the deep navy (a filter swiped to the edge of a phone,
+   over the painterly blue, still reads); the chosen one filled with gold, deep navy words */
+.jb.jb-home .jfilter .chip{border-color:rgba(201,169,104,.62);background-color:rgba(4,20,31,.42);color:var(--jh-ink)}
+.jb.jb-home .jfilter .chip[aria-pressed="true"]{background-color:var(--jh-gold);border-color:var(--jh-gold);color:var(--jh-on)}
+.jb.jb-home .jfilter .chip:focus-visible{outline:2px solid var(--jh-brass);outline-offset:3px}
+.jb.jb-home .jfilter .chip:active{background-color:rgba(201,169,104,.22)}
+.jb.jb-home .jfilter .chip[aria-pressed="true"]:active{background-color:var(--jh-brass)}
+.jb.jb-home .jfilter .chip:disabled,.jb.jb-home .jfilter .chip[aria-disabled="true"]{color:var(--jh-ink-3);border-color:rgba(201,169,104,.3)}
+/* under the book */
+.jb.jb-home .jb-browse{color:var(--jh-ink)}
+.jb.jb-home .jb-browse:focus-visible,.jb.jb-home .jb-arrow:focus-visible,.jb.jb-home .jb-search input:focus-visible{outline-color:var(--jh-brass)}
+.jb.jb-home .jb-browse:active{color:var(--jh-brass)}
+.jb.jb-home .jb-arrow{border-color:rgba(201,169,104,.75);background-color:rgba(4,20,31,.5);color:var(--jh-brass)}
+.jb.jb-home .jb-arrow:focus-visible{background-color:var(--jh-gold);border-color:var(--jh-gold);color:var(--jh-on);outline:2px solid var(--jh-brass);outline-offset:3px}
+.jb.jb-home .jb-arrow:not(:disabled):active{background-color:var(--jh-brass);border-color:var(--jh-brass);color:var(--jh-on)}
+.jb.jb-home .jb-arrow:disabled{background-color:rgba(4,20,31,.5);border-color:rgba(201,169,104,.75);color:var(--jh-brass)}   /* at rest in its own colours: the book's rule dims it */
+.jb.jb-home .jb-count{color:var(--jh-ink)}
+.jb.jb-home .jb-count .sep{color:var(--jh-brass)}
+.jb.jb-home .jb-goal{color:var(--jh-ink-2)}
+.jb.jb-home .jb-search{border-bottom-color:rgba(201,169,104,.6);color:var(--jh-brass)}
+.jb.jb-home .jb-search:focus-within{border-color:var(--jh-brass);box-shadow:0 1px 0 var(--jh-brass)}
+.jb.jb-home .jb-search input{color:var(--jh-ink);caret-color:var(--jh-brass)}
+.jb.jb-home .jb-search input::placeholder{color:var(--jh-ink-3);opacity:1}
+.jb.jb-home .jb-search input::-webkit-search-cancel-button{color:var(--jh-ink)}
+@media (hover:hover){
+  .jb.jb-home .jfilter .chip:hover{border-color:var(--jh-brass);background-color:rgba(201,169,104,.16);color:var(--jh-ink)}
+  .jb.jb-home .jfilter .chip[aria-pressed="true"]:hover{background-color:var(--jh-brass);border-color:var(--jh-brass);color:var(--jh-on)}
+  .jb.jb-home .jb-browse:hover{color:var(--jh-brass)}
+  .jb.jb-home .jb-arrow:not(:disabled):hover{background-color:var(--jh-gold);border-color:var(--jh-gold);color:var(--jh-on)}
+}
+/* phones: the picture wider than the screen, so the pigment keeps to the very edges (a thin, uneven line of blue) and
+   the one-line heading stands clear of it; the filters' row begins inside the paper; the bar under the book stands in
+   from both edges. On a small desk screen the two sides are drawn outwards a little for the same reason.
+   (Widths only: no height the book's own sums use is changed.) */
+@media (max-width:599px){
+  /* (the insets below were set when the pigment came further in on a phone; they are kept, so nothing of the bar moves) */
+  .jb.jb-home .jb-in>.jfilter{padding-inline:max(var(--jgut),46px)}
+  /* the bar's second line stands in from both edges (the pager's own line is as it was: its small line must not wrap) */
+  .jb.jb-home .jb-browse{margin-left:26px}
+  .jb.jb-home .jb-search{justify-self:start;width:calc(100% - 26px)}
+}
+@media (prefers-reduced-motion:reduce){.jb.jb-home .jfilter .chip,.jb.jb-home .jb-arrow,.jb.jb-home .jb-browse{transition:none}}
+/* ===== journal-book.css (review/src/css/journal-book.css) ===== */
+/* ============ THE HOMEPAGE JOURNAL'S BOOK: a real book that opens when it is asked to (2026-10-12, repaired twice) ============
+   Scope: .jb.jb-home only. The Journal's own pages keep the book assets/journal.css draws. The pages' boxes, their text,
+   the turning leaves' mechanics (.leaf, .strip, .face, .slice: assets/journal.js) and the reader's lift stay theirs.
+
+   1. ONE BODY. At rest the book is a photograph of an open book (assets/book-body.webp: a narrow worn leather rim, the
+      two blocks of leaves as they lie, the two blank top pages, the binding) and the live pages lie exactly on its two
+      blank pages. Everything the book used to be drawn with is gone from this book: the leather rectangle behind it
+      (.book-cover), the striped stacks of leaves (.book-edges, .book-pages::before), the headband cap
+      (.book-pages::after), the pages' own paper (.pg), the large turned corner (.book-turn::after).
+      ONE GEOMETRY places every layer: the numbers review/journal-lib.js writes on the section from the bakes'
+      measurements of that photograph (--bk-ar, --bd-*, --lid-*, --sp-w, --bk-shift; --sx-*, --pp-*, --sm-*, --rim-*,
+      --rb-*; --m-* for a phone's upright book). The book's own proportions are the photograph's, so nothing is
+      fitted by eye and no picture is stretched onto another's box.
+        .bb-r      the body's right half (from the binding out): the block the cover lies on when the book is shut
+        .bb-rim    that block's outer part (the fanned leaves' edges and the board's rim: everything that is not the
+                   top sheet). Shut, the block is the cover's width and nothing of it stands past the cover; as the
+                   cover lifts this part slides out to its place, so the edge of the block is at every moment the
+                   photograph's own edge, never a straight cut. Arrived, it stays there as the block's edge (.bb-r
+                   ends under it): nothing is exchanged when the book comes to rest.
+        .bb-l      its left half, at rest. While the cover moves this half is on the INSIDE of the turning board
+                   (.lid-in, the same picture in the same place once landed): the board comes over carrying its block
+                   of leaves, as a book opened in its middle does. On a desk the landed board IS the left half and
+                   stays (.bb-l is for a book without the turning cover: no script, or a flat cover)
+        .bb-ribbon the one ribbon, centred on the binding, as it is seen: its picture is cut where it comes out from
+                   under the foot of the two top pages (their measured outline) and shaded there. Nothing covers it.
+        .bb-shade  the book's shadow on the paper it lies on
+      SHUT, the book is its cover and nothing else: what lies under the board (.bb-r, .bb-rim, the loose leaves) is
+      not painted until the board has begun to lift (--un), so the shut book's outline is the cover's own.
+   2. A LEAF THAT MOVES IS THE PAGE THAT RESTS. Its paper is the photograph itself, laid exactly where the photograph
+      lies, seen through the measured outline of the top sheet (book-sheet-l/-r/-s.webp): the same pixels, the same
+      creases, the same deckle, the same size. So a leaf that has come down lies pixel on pixel on the page under it,
+      and taking it away changes nothing. The paper and the leaf's own shade lie on .slice (the page's box inside
+      each strip) and reach past that box as far as the sheet does; the strips let them (their clip is opened at the
+      head, the foot, and, on the outermost strip, the outer edge). The pages paint no paper and no gradient of their
+      own: the photograph has the binding's shade already. The shadow a leaf casts on the page under it is soft,
+      falls and lifts with the leaf's angle, and is cut to that page's sheet.
+   3. THE COVER. .book-lid is the front board (outside the tooled cover at its own proportions, inside the body's left
+      half), turning on the line where it meets the spine, which is the body's binding; .book-spine the cover's
+      spine; .book-fly the room for three loose leaves that follow the board over (built by journal-book.js with the
+      turning leaves' own parts, so they are the same sheets; the last carries the real left page on its back).
+      review/src/js/journal-book.js writes the pose as numbers on .book: --la the board's angle, --bx how far the
+      book has moved from its shut place, --br how far the right block's outer part is out, --sp the spine, --ls the
+      board's shadow on the leaf under it, --bl the ground shadow under the left half, --un whether what lies under
+      the board is painted, --tk the book's tilt (0 the nearly flat book of the moving cover, 1 the resting tilt:
+      one continuous number, so there is no second settling after the cover has landed), --oc --ol the loose leaves'
+      shadows on the two pages, --lo the board's fade on a phone.
+   4. READ. The book is shut until Read is pressed (.jb-read, a real button under the book where the pager is; the pager
+      is not there while the book is shut). Classes on the section, all from journal-book.js: lid-on (the script is at
+      work), lid-shut (the cover is over the pages: nothing in the book takes touch), lid-left (the last loose leaf
+      lies flat, or there are none: the live left page is the left page), lid-rest (open and at rest: the spine, the block's
+      loose leaves are gone; on a desk the board lies as the left half, and the block's outer part stays where it arrived), read-ready (the shut
+      book stands in its reading place: Read is shown). Without script: the open book, readable, no Read. */
+
+/* ---------- 1. the body ---------- */
+.jb.jb-home{--clip-l:none;--clip-r:none;--bk-leather:#153652;--jb-tilt-rest:9deg;--jb-tilt:var(--jb-tilt-rest)}
+/* (a long perspective: the standing board is drawn hardly larger than the book it belongs to, so its corners stay in
+   the stage's own room; the room itself is the padding above the book) */
+.jb.jb-home .jb-stage{perspective:8000px;perspective-origin:50% 50%;padding-top:clamp(22px,3.6vh,40px)}
+.jb.jb-home .book-cover,.jb.jb-home .book-edges,.jb.jb-home .book-ribbon,.jb.jb-home .book-pages>.fold{display:none}
+.jb.jb-home .book-pages::before,.jb.jb-home .book-pages::after,.jb.jb-home .book-turn::after{content:none}
+/* the numbers a desk's book goes by; a phone's are set in their place below */
+.jb.jb-home .book{--xo:var(--sx-o);--xh:var(--sx-h);--xf:var(--sx-f);--pw:var(--pp-w);--ph:var(--pp-h);--pxr:var(--pp-xr);--pxl:var(--pp-xl);--py:var(--pp-y);--mw:var(--sm-w);--mh:var(--sm-h);--my:var(--sm-y);--rw:var(--rim-w);--rs:var(--rim-s);--rc:var(--rim-c)}
+.jb.jb-home .book-body{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.jb.jb-home .book-body>i{position:absolute;display:block}
+.jb.jb-home .bb-r,.jb.jb-home .bb-l,.jb.jb-home .bb-rim{left:var(--bd-l);top:var(--bd-t);width:var(--bd-w);height:var(--bd-h);background:0 0/100% 100% no-repeat}
+.jb.jb-home.art .bb-r,.jb.jb-home.art .bb-l,.jb.jb-home.art .bb-rim{background-image:url("book-body.webp")}
+.jb.jb-home .bb-r{transform:translateZ(.1px);-webkit-clip-path:inset(0 0 0 var(--bd-gx));clip-path:inset(0 0 0 var(--bd-gx))}
+.jb.jb-home .bb-l{transform-origin:var(--bd-gx) 50%;transform:translateZ(.1px);-webkit-clip-path:inset(0 calc(100% - var(--bd-gx)) 0 0);clip-path:inset(0 calc(100% - var(--bd-gx)) 0 0)}
+.jb.jb-home .book-body>.bb-rim{display:none}
+/* the ribbon: its own box, from where it comes out under the pages' foot to its tail under the book */
+.jb.jb-home .bb-ribbon{left:var(--rb-l);top:var(--rb-t);width:var(--rb-w);height:var(--rb-h);transform:translateZ(.22px);background:0 0/100% 100% no-repeat;-webkit-filter:drop-shadow(.5px 1.5px 1.5px rgba(30,20,8,.4));filter:drop-shadow(.5px 1.5px 1.5px rgba(30,20,8,.4))}
+.jb.jb-home.art .bb-ribbon{background-image:url("book-ribbon.webp")}
+.jb.jb-home .bb-shade{left:calc(50% - var(--bl,1) * 51%);right:calc(50% - 36% - var(--br,1) * 15%);top:16%;bottom:-6%;transform:translateZ(-9px);border-radius:40px;background:rgba(46,32,14,.5);filter:blur(28px)}
+/* the pages lie on the body's own paper: they paint none of their own, and no shade (the photograph has the binding's) */
+.jb.jb-home .pg,.jb.jb-home.art .pg{background:none}
+.jb.jb-home .book-pages>.pg::before,.jb.jb-home.art .book-pages>.pg::before{background:none}
+@media (min-width:821px){.jb.jb-home .book{aspect-ratio:var(--bk-ar)}}
+
+/* ---------- 2. a leaf that moves: the photograph's own sheet ---------- */
+.jb.jb-home .leaf .pg::before{background:none}
+.jb.jb-home .book .slice .pg::after{content:none}
+/* A leaf's strips are a whole number of pixels wide (--pitch, measured by journal-book.js for every leaf as it is made),
+   its page keeps its true width (--pgw), and --rem is what the whole-pixel strips leave over of it: a browser drops
+   the fraction of a turned strip's place, and twelve strips hinged on one another added those fractions up, so a leaf
+   coming down was several pixels narrower than the page it is, and grew in the frame it was taken away.
+   (Without the numbers: as it was.) */
+.jb.jb-home .book .leaf>.strip{width:calc(var(--pitch,100%/var(--n)) + var(--ov))}
+.jb.jb-home .book .slice{width:var(--pgw,calc((100% - var(--ov))*var(--n)))}
+/* the strips let the sheet reach past the page's box: at head and foot everywhere, at the outer edge on the outermost
+   strip (journal-book.js marks it "end"; a little more than the deckle, for the pixels the whole-pixel strips leave
+   over); between strips they cut as they did */
+.jb.jb-home .book .face{overflow:visible;-webkit-clip-path:inset(calc(var(--xh) * -1 - 1px) 0 calc(var(--xf) * -1 - 1px) 0);clip-path:inset(calc(var(--xh) * -1 - 1px) 0 calc(var(--xf) * -1 - 1px) 0)}
+.jb.jb-home .book .leaf-r .strip.end>.face.front,.jb.jb-home .book .leaf-l .strip.end>.face.back{-webkit-clip-path:inset(calc(var(--xh) * -1 - 1px) calc(var(--xo) * var(--n) * -1 - 8px) calc(var(--xf) * -1 - 1px) 0);clip-path:inset(calc(var(--xh) * -1 - 1px) calc(var(--xo) * var(--n) * -1 - 8px) calc(var(--xf) * -1 - 1px) 0)}
+.jb.jb-home .book .leaf-r .strip.end>.face.back,.jb.jb-home .book .leaf-l .strip.end>.face.front{-webkit-clip-path:inset(calc(var(--xh) * -1 - 1px) 0 calc(var(--xf) * -1 - 1px) calc(var(--xo) * var(--n) * -1 - 8px));clip-path:inset(calc(var(--xh) * -1 - 1px) 0 calc(var(--xf) * -1 - 1px) calc(var(--xo) * var(--n) * -1 - 8px))}
+/* A strip runs a little under the next one (--ov, so no hairline of the page behind shows between two strips). The
+   strips of a face that shows a LEFT page are laid from the binding outwards, so their slices begin that much too far
+   out: the left page on a leaf stood --ov to the left of the left page at rest, and moved over as the leaf was taken
+   away. Here the slice is put back by exactly that (and by what the whole-pixel strips leave over, --rem, which is
+   counted from the binding too), so the two are one */
+.jb.jb-home .book .leaf-r .face.back .slice,.jb.jb-home .book .leaf-l .face.front .slice{transform:translateX(calc(var(--ov) - var(--rem,0px)))}
+/* the paper (::before) and the leaf's own shade (::after), in the sheet's box: a right page's reaches out to the right,
+   a left page's to the left */
+.jb.jb-home .book .slice::before,.jb.jb-home .book .slice::after{content:"";position:absolute;top:calc(var(--xh) * -1);bottom:calc(var(--xf) * -1);left:0;right:calc(var(--xo) * -1);pointer-events:none}
+.jb.jb-home .book .leaf-r .face.back .slice::before,.jb.jb-home .book .leaf-r .face.back .slice::after,.jb.jb-home .book .leaf-l .face.front .slice::before,.jb.jb-home .book .leaf-l .face.front .slice::after{left:calc(var(--xo) * -1);right:0}
+.jb.jb-home .book .slice::before{background:#f4ecdb}
+.jb.jb-home.art .book .slice::before{background:url("book-body.webp") var(--pxr) var(--py)/var(--pw) var(--ph) no-repeat}
+.jb.jb-home.art .book .leaf-r .face.back .slice::before,.jb.jb-home.art .book .leaf-l .face.front .slice::before{background-position:var(--pxl) var(--py)}
+/* (the leaf darkens a little as it stands up, and clears again as it lies down: the shade is nothing when it is flat) */
+.jb.jb-home .book .slice::after{background:rgba(96,64,26,.34);opacity:var(--sf)}
+.jb.jb-home .book .face.back .slice::after{opacity:var(--sb)}
+.jb.jb-home.art .book .slice::before,.jb.jb-home.art .book .slice::after{-webkit-mask:url("book-sheet-r.webp") 0 0/100% 100% no-repeat;mask:url("book-sheet-r.webp") 0 0/100% 100% no-repeat}
+.jb.jb-home.art .book .leaf-r .face.back .slice::before,.jb.jb-home.art .book .leaf-r .face.back .slice::after,.jb.jb-home.art .book .leaf-l .face.front .slice::before,.jb.jb-home.art .book .leaf-l .face.front .slice::after{-webkit-mask-image:url("book-sheet-l.webp");mask-image:url("book-sheet-l.webp")}
+/* the shadow a leaf casts on the page under it: soft, on that page's own sheet, as strong as the leaf stands high.
+   --cast is the turning leaf's (assets/journal.js), --oc and --ol the loose leaves' as the book opens */
+.jb.jb-home .book .cast-r{background:linear-gradient(to right,rgba(26,16,4,.3),rgba(26,16,4,.1) 36%,rgba(26,16,4,0) 72%);opacity:calc(var(--cast,0) * .9 + var(--oc,0))}
+.jb.jb-home .book .cast-l{background:linear-gradient(to left,rgba(26,16,4,.3),rgba(26,16,4,.1) 36%,rgba(26,16,4,0) 72%);opacity:calc(var(--cast,0) * .9 + var(--ol,0))}
+.jb.jb-home.art .book .cast-r{-webkit-mask:url("book-sheet-r.webp") 0 var(--my)/var(--mw) var(--mh) no-repeat;mask:url("book-sheet-r.webp") 0 var(--my)/var(--mw) var(--mh) no-repeat}
+.jb.jb-home.art .book .cast-l{-webkit-mask:url("book-sheet-l.webp") 100% var(--my)/var(--mw) var(--mh) no-repeat;mask:url("book-sheet-l.webp") 100% var(--my)/var(--mw) var(--mh) no-repeat}
+
+/* ---------- 3. the cover ---------- */
+.book-body,.book-spine,.book-fly,.book-lid,.jb-read{display:none}
+.jb.jb-home .book-body{display:block}
+/* the book's tilt is one number of the pose: nearly flat while the board stands (so the standing board stays inside the
+   stage's own room), the resting tilt by the time the last leaf lies down. Nothing is left to settle afterwards, and
+   the stylesheet's own slow transform is not at work while the pose is being written */
+.jb.jb-home.lid-on .book{--jb-tilt:calc(.5deg + (var(--jb-tilt-rest) - .5deg) * var(--tk,1))}
+.jb.jb-home.lid-on:not(.lid-rest) .book{transition:opacity .5s var(--je) .1s}
+/* what lies under the board is not painted while the book is shut: the shut book's outline is the cover's own */
+.jb.jb-home.lid-on .bb-r,.jb.jb-home.lid-on .bb-rim{opacity:var(--un,1)}
+.jb.jb-home.lid-on:not(.lid-2d) .bb-r{-webkit-clip-path:inset(0 calc(var(--rc) + (1 - var(--br,1)) * var(--rs)) 0 var(--bd-gx));clip-path:inset(0 calc(var(--rc) + (1 - var(--br,1)) * var(--rs)) 0 var(--bd-gx))}
+/* (the outer part lies over the loose leaves while it slides, and comes down into the block's own plane as it arrives.
+   There it stays: it is the block's edge at rest too, so nothing at all is exchanged on the right when the book rests) */
+.jb.jb-home.lid-on:not(.lid-2d) .book-body>.bb-rim{display:block;transform:translateZ(calc(.1px + 3.9px * (1 - var(--brz,1))));translate:calc((1 - var(--br,1)) * var(--rs) * -1) 0}
+.jb.jb-home.lid-on.art .bb-rim{-webkit-mask:url("book-rim.webp") 100% 0/var(--rw) 100% no-repeat;mask:url("book-rim.webp") 100% 0/var(--rw) 100% no-repeat}
+.jb.jb-home.lid-on:not(.lid-rest) .book-spine,.jb.jb-home.lid-on:not(.lid-rest) .book-lid{display:block;position:absolute;pointer-events:none}
+/* on a desk the landed board IS the left half, and stays: nothing is exchanged for it when the book comes to rest */
+@media (min-width:821px){.jb.jb-home.lid-on:not(.lid-2d) .book-lid{display:block;position:absolute;pointer-events:none}}
+/* (the board lies a little above the book when shut and comes down into the left half's own plane as it lands, so
+   that what it lands as and what stands there at rest are the same picture in the same place) */
+.jb.jb-home.lid-on .book-lid{transform-style:preserve-3d;transform-origin:0 50%;transform:rotateY(calc(var(--la,180) * -1deg)) translateZ(calc(5px - var(--la,180) * .028333px))}
+.jb.jb-home.lid-on .book-lid>i{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:var(--bk-leather) 50% 50%/100% 100% no-repeat;border-radius:2px 9px 10px 2px}
+.jb.jb-home.lid-on .lid-in{transform:rotateY(180deg)}
+.jb.jb-home.lid-on.art .lid-out{background-color:transparent;background-image:url("book-board.webp");border-radius:0}
+.jb.jb-home.lid-on.art .lid-in{background-image:url("book-page-l.webp"),url("book-leather.webp");background-size:88% 91%,100% 100%;background-position:46% 50%,50% 50%}
+/* the left half is on the turning board */
+.jb.jb-home.lid-on:not(.lid-2d) .bb-l{display:none}
+.jb.jb-home.lid-on .book-spine{transform-origin:100% 50%;transform:translateZ(5px) scaleX(var(--sp,0));background:var(--bk-leather) 50% 50%/100% 100% no-repeat;border-radius:7px 0 0 9px}
+.jb.jb-home.lid-on.art .book-spine{background-color:transparent;background-image:url("book-spine.webp");border-radius:0}
+/* shut: nothing in the book takes touch */
+.jb.jb-home.lid-shut .book-pages,.jb.jb-home.lid-shut .book-turn{pointer-events:none}
+
+@media (min-width:821px){
+  /* shut, the book is its cover: the binding stands left of the middle, so the shut book is in the middle of the stage */
+  .jb.jb-home.lid-on:not(.lid-rest) .book{translate:calc((1 - var(--bx,1)) * var(--bk-shift)) 0}
+  .jb.jb-home.lid-on .book-lid{left:50%;top:var(--lid-t);height:var(--lid-h);width:var(--lid-w)}
+  .jb.jb-home.lid-on .book-spine{right:50%;top:var(--lid-t);height:var(--lid-h);width:var(--sp-w)}
+  /* the board's inside: the body's left half, in the board's own box (wider and taller than the board: the block of
+     leaves and the rim it carries), unmirrored once the board lies on the left */
+  .jb.jb-home.lid-on .book-lid>.lid-in{inset:auto;left:0;top:var(--li-t);width:var(--li-w);height:var(--li-h);border-radius:0;background:none 0 0/var(--li-bs) 100% no-repeat}
+  .jb.jb-home.lid-on.art .book-lid>.lid-in{background-image:url("book-body.webp")}
+  /* the loose leaves: the pages' own box; journal-book.js builds them in it while the cover moves */
+  .jb.jb-home.lid-on:not(.lid-rest) .book-fly{display:block;position:absolute;inset:2.2% 4.6% 5.6% 4.6%;transform-style:preserve-3d;pointer-events:none}
+  /* shut, the block of leaves is the cover's width: a loose leaf lying on it ends where the block's still part ends,
+     under the outer part that slides out (the same two numbers), so no leaf stands past the cover */
+  .jb.jb-home.art .book-fly .leaf .face.front .slice::before,.jb.jb-home.art .book-fly .leaf .face.front .slice::after{-webkit-mask:url("book-sheet-r.webp") 0 0/100% 100% no-repeat,linear-gradient(#000,#000) 0 0/calc(var(--fly-c) - (1 - var(--br,1)) * var(--fly-s)) 100% no-repeat;-webkit-mask-composite:source-in;mask:url("book-sheet-r.webp") 0 0/100% 100% no-repeat,linear-gradient(#000,#000) 0 0/calc(var(--fly-c) - (1 - var(--br,1)) * var(--fly-s)) 100% no-repeat;mask-composite:intersect}
+  /* the board's shadow on the leaf under it, strongest as it lifts */
+  .jb.jb-home .book-fly .leaf.fly-1 .face.front .pg::before{background:linear-gradient(to right,rgba(24,16,6,.34),rgba(24,16,6,.13) 34%,rgba(24,16,6,.04) 70%,rgba(24,16,6,0));opacity:var(--ls,0)}
+  /* the loose leaves stand on their first strip at the height the script gives each (--fz) */
+  .jb.jb-home .book-fly .leaf-r>.strip{transform:translateZ(var(--fz,1.2px)) rotateY(calc(var(--a) * -1deg))}
+  /* the real left page is the last loose leaf's back while that leaf is in the air; the live one takes its place in the
+     frame the leaf lies flat (journal-book.js: lid-left) */
+  .jb.jb-home.lid-on:not(.lid-rest):not(.lid-left) .book-pages>.pg-l{visibility:hidden}
+}
+@media (max-width:820px){
+  /* a phone's book is one upright page with its binding at the left: the body's right half, made as tall as that page */
+  .jb.jb-home{--jb-tilt-rest:6deg}
+  .jb.jb-home .jb-stage{padding-top:14px}
+  .jb.jb-home .book{--xo:var(--m-sx-o);--xh:var(--m-sx-h);--xf:var(--m-sx-f);--pw:var(--m-pp-w);--ph:var(--m-pp-h);--pxr:var(--m-pp-x);--pxl:var(--m-pp-x);--py:var(--m-pp-y);--mw:var(--m-sm-w);--mh:var(--m-sm-h);--my:var(--m-sm-y);--rw:var(--m-rim-w);--rs:var(--m-rim-s);--rc:var(--m-rim-c)}
+  /* (open, the body is in the middle of the screen; shut, the cover with its spine is) */
+  .jb.jb-home .book{translate:calc(var(--m-shift) + (1 - var(--bx,1)) * 6.4%) 0}
+  .jb.jb-home .book-body>.bb-l{display:none}
+  .jb.jb-home .bb-r,.jb.jb-home .bb-rim{left:var(--m-bd-l);top:var(--m-bd-t);width:var(--m-bd-w);height:var(--m-bd-h)}
+  .jb.jb-home.art .bb-r,.jb.jb-home.art .bb-rim{background-image:url("book-body-m.webp")}
+  .jb.jb-home .bb-r{-webkit-clip-path:none;clip-path:none}
+  .jb.jb-home.lid-on:not(.lid-2d) .bb-r{-webkit-clip-path:inset(0 calc(var(--rc) + (1 - var(--br,1)) * var(--rs)) 0 0);clip-path:inset(0 calc(var(--rc) + (1 - var(--br,1)) * var(--rs)) 0 0)}
+  .jb.jb-home.lid-on.art .bb-rim{-webkit-mask-image:url("book-rim-m.webp");mask-image:url("book-rim-m.webp")}
+  .jb.jb-home .bb-ribbon{left:var(--m-rb-l);top:var(--m-rb-t);width:var(--m-rb-w);height:var(--m-rb-h)}
+  .jb.jb-home.art .bb-ribbon{background-image:url("book-ribbon-m.webp")}
+  /* (2026-10-13) the shadow, on a phone: the same shadow without the browser's blur and without a box that changes
+     size. A phone's graphics chip blurred that box again for every frame of the opening; here it is a picture of the
+     very same shadow (assets/book-shade.webp: the same box, colour and 28px blur, baked by review/scenarios/
+     redesign-journal-bake-shade.js) laid as a nine-slice in the box the shadow has when the book lies open, and the
+     shut book's narrower shadow is that box drawn in from the right by a transform: nothing is painted again while
+     the cover moves */
+  .jb.jb-home .bb-shade{left:2%;right:-12%;top:12%;bottom:-3%;border-radius:0;background:none;-webkit-filter:none;filter:none;border:1px solid transparent;border-image:url("book-shade.webp") 180 fill/180px/70px stretch;
+    transform-origin:0 50%;transform:translateZ(-9px) scaleX(calc((102 + var(--br,1) * 8) / 110))}
+  /* the one page's sheet (both faces of its leaf: the back is the same sheet seen from behind) */
+  .jb.jb-home.art .book .slice::before{background-image:url("book-body-m.webp")}
+  .jb.jb-home.art .book .slice::before,.jb.jb-home.art .book .slice::after,.jb.jb-home.art .book .cast-r,.jb.jb-home.art .book .leaf-r .face.back .slice::before,.jb.jb-home.art .book .leaf-r .face.back .slice::after{-webkit-mask-image:url("book-sheet-s.webp");mask-image:url("book-sheet-s.webp")}
+  .jb.jb-home .book .leaf-r .face.back .slice::before,.jb.jb-home .book .leaf-r .face.back .slice::after{left:calc(var(--xo) * -1);right:0;transform:scaleX(-1)}
+  .jb.jb-home.lid-on .book-lid{left:0;top:var(--m-lid-t);height:var(--m-lid-h);width:var(--m-lid-w);opacity:var(--lo,0)}
+  .jb.jb-home.lid-on.art .lid-out{background-image:url("book-board-m.webp")}
+  .jb.jb-home.lid-on .book-lid>.lid-in{background-size:92% 94%,100% 100%}
+  .jb.jb-home.lid-on .book-spine{right:100%;left:auto;top:var(--m-lid-t);height:var(--m-lid-h);width:var(--m-sp-w);opacity:var(--lo,0);transform:translateZ(5px)}
+}
+
+/* a browser without the separate rotate and translate properties: the same book, the cover fading in the middle of
+   the stage over an open book that fades the other way (journal-book.js: lid-2d; --lo is then 1 shut to 0 open) */
+.jb.jb-home.lid-2d .book{translate:none!important}
+.jb.jb-home.lid-2d .book-fly,.jb.jb-home.lid-2d .book-spine,.jb.jb-home.lid-2d .bb-rim{display:none!important}
+.jb.jb-home.lid-2d .book-lid{left:calc(50% - var(--lid-w) / 2);transform:none;opacity:var(--lo,0)}
+.jb.jb-home.lid-2d .lid-in{display:none}
+.jb.jb-home.lid-2d .bb-l{display:block}
+.jb.jb-home.lid-2d:not(.lid-rest) .book-body,.jb.jb-home.lid-2d:not(.lid-rest) .book-pages{opacity:calc(1 - var(--lo,0))}
+
+/* ---------- 4. Read ---------- */
+/* a small raised pill under the book: italic "Read", a fine arrow, a hairline of worn bronze, a short shadow.
+   It stands where the pager stands when the book is open; shut, the pager is not there.
+   (2026-11-12, the all-blue page: the pill is deep navy with an antique-gold hairline and ivory words, on the sea; its
+   size, place, shape and every movement are as they were) */
+.jb.jb-home .jb-bar{position:relative}
+.jb.jb-home.lid-on .jb-read{display:inline-flex;position:absolute;z-index:2;left:50%;top:-4px;align-items:center;gap:14px;min-height:46px;padding:0 26px 1px 28px;border:0;border-radius:999px;font:italic 400 21px/1 var(--jserif,"EB Garamond",Georgia,serif);letter-spacing:.01em;color:#f3e8d2;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+  background:linear-gradient(180deg,#123852,#0b2639 58%,#071c2b);
+  box-shadow:inset 0 0 0 1px rgba(201,169,104,.78),inset 0 0 0 2px rgba(4,16,26,.55),inset 0 2px 1px rgba(216,189,132,.22),inset 0 -3px 5px rgba(0,8,14,.35),0 1px 0 rgba(0,8,14,.5),0 9px 12px -5px rgba(0,8,14,.5),0 16px 26px -14px rgba(0,8,14,.42);
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate3d(-50%,12px,0) perspective(600px) rotateX(10deg) scale(.97);transform-origin:50% 100%;
+  transition:opacity .3s linear,transform .34s cubic-bezier(.4,0,.7,.4),visibility 0s linear .34s,box-shadow .25s linear}
+.jb.jb-home.lid-on .jb-read[hidden]{display:none}
+.jb.jb-home .jb-read svg{width:30px;height:12px;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.jb.jb-home.read-ready .jb-read{opacity:1;visibility:visible;pointer-events:auto;transform:translate3d(-50%,0,0) perspective(600px) rotateX(0deg) scale(1);transition:opacity .42s linear,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s,box-shadow .25s linear}
+@media (hover:hover){
+  .jb.jb-home.read-ready .jb-read:hover{box-shadow:inset 0 0 0 1px rgba(216,189,132,.95),inset 0 0 0 2px rgba(4,16,26,.55),inset 0 2px 1px rgba(216,189,132,.3),inset 0 -3px 5px rgba(0,8,14,.3),0 1px 0 rgba(0,8,14,.5),0 11px 14px -5px rgba(0,8,14,.52),0 20px 30px -14px rgba(0,8,14,.44)}
+  .jb.jb-home.read-ready .jb-read:hover svg{transform:translateX(3px)}
+}
+.jb.jb-home.read-ready .jb-read:active{transform:translate3d(-50%,1.5px,0) perspective(600px) rotateX(0deg) scale(1);transition-duration:.08s;box-shadow:inset 0 0 0 1px rgba(216,189,132,.9),inset 0 0 0 2px rgba(4,16,26,.5),inset 0 2px 3px rgba(0,8,14,.4),0 1px 0 rgba(0,8,14,.5),0 5px 8px -5px rgba(0,8,14,.48)}
+.jb.jb-home .jb-read:focus-visible{outline:2px solid #d8bd84;outline-offset:4px}
+/* shut (or not yet open): the pager is not there; it comes back as the book lies open */
+.jb.jb-home.lid-on .jb-pager{transition:opacity .35s linear}
+.jb.jb-home.lid-on:not(.lid-rest) .jb-pager{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:820px){.jb.jb-home.lid-on .jb-read{top:2px}}
+@media (prefers-reduced-motion:reduce){
+  .jb.jb-home .jb-read,.jb.jb-home.read-ready .jb-read{transition:opacity .12s linear,visibility 0s!important;transform:translate3d(-50%,0,0)!important}
+  .jb.jb-home .jb-read svg,.jb.jb-home.lid-on .jb-pager{transition:none!important}
+}
+
+/* ---------- the local sea behind the open book (2026-10-12): review/src/js/journal-sea.js ----------
+   One still, flat layer in the section's own layout: under the heading, the filters, the book and its controls (they
+   are the section's ordinary content; this lies behind all of it, z-index -1 inside the section's own stacking
+   context, which journal.css makes with isolation), and over the page's paper (the section paints none of its own).
+   It is no part of the book and has no transform, mask, filter or opacity of its own in the stylesheet: what it shows
+   is drawn on its canvas from the book's pose, by the script. It takes no touch, no focus, no room. */
+.jb.jb-home .jb-sea{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:layout paint style}
+.jb.jb-home .jb-sea canvas{position:absolute;left:0;top:0;display:block;visibility:hidden}
+/* ===== archive.css (review/src/archive/archive.css) ===== */
+/* ============ THE JOURNAL'S OWN PAGE (journal/): what is its own of the new book (2026-10-13) ============
+   The page has the homepage's book now (review/journal-lib.js writes one markup for both; the look is
+   review/src/css/journal-home.css and journal-book.css, the cover's machine review/src/js/journal-book.js, the water
+   behind the open book review/src/js/journal-sea.js: review/build-journal.js gives this page all four in one small
+   bundle, assets/journal-book.css and .js, with this file at its end). Everything here hangs on .jb.jb-home.jb-arch,
+   the class only this page's section carries: nothing of it can reach the homepage.
+
+   THE GROUND. On the homepage the Journal stands on the page's one ground, which hangs from the reviews above it
+   (review/src/css/page-ground.css). Here there is nothing above: the section draws the same ground itself, from the
+   same three pictures at the same sizes (the paper's colour and its own fine grain, the page's blue pigment down both
+   edges, each repeating downward without a join), so the book lies on the paper the visitor saw it on. The water
+   behind the open book works out the same edge by the same measure (journal-sea.js: reach).
+   (2026-11-12, the all-blue page) The paper is Carmine's dark sea now, as on the homepage (page-ground.css): the pigment
+   bands as they were, over the sea (system.css's --sea-pic). */
+.jb.jb-home.jb-arch{--pg-paper:var(--navy-800,#061b28);--pg-reach:clamp(14px,max(5vw - 8px,(100vw - 1112px)/2 - 14px),190px);--pg-band:calc(var(--pg-reach)*1.084);
+  background-color:var(--pg-paper);background-image:url("page-ground-l.webp"),url("page-ground-r.webp"),var(--sea-pic);
+  background-repeat:repeat-y,repeat-y,repeat-y;background-size:var(--pg-band) auto,var(--pg-band) auto,var(--sea-size);background-position:left top,right top,50% 0}

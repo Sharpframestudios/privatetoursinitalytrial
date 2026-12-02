@@ -1,0 +1,231 @@
+/* The wine composition and the Wine Tours motion roles (2026-11-24). Shared by the Wine Tours page (prepended to
+   assets/wine.css by review/build-wine.js) and the homepage (bundled into assets/home.css by review/build-index.js).
+   Markup: review/sections/wine-art.js (the board) and the data-wm/data-wl attributes of the page and the teaser;
+   motion: review/src/js/wine-scene.js, which writes --a (arrived, 0..1) and --l (left, 0..1) on each moving element.
+
+   Without html.wt-mo (no script, reduced motion, the script not started) every rule below the board is idle: --a is 1,
+   --l is 0, nothing is masked, every line is whole. */
+
+/* ---------- the board: three pictures placed in per cent of it, the line's two copies over and under them ---------- */
+.wa{position:relative;width:100%;aspect-ratio:var(--ar);pointer-events:none;-webkit-user-select:none;user-select:none}
+.wa-l{position:absolute;display:block;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:auto;max-width:none;margin:0}
+.wa-cellar{z-index:1}
+.wa-back{z-index:2}
+.wa-grape,.wa-glass{z-index:3}
+.wa-front{z-index:4}
+.wa-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.wa-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wa-glow{stroke:#e8cd92;stroke-opacity:.15}
+.wa .wa-m{display:none}
+/* the opening's phone board: the same three pictures, placed again; its own line */
+@media (max-width:900px){
+  .wa-hero{aspect-ratio:var(--mar)}
+  .wa-hero .wa-l{left:calc(var(--mx) * 1%);top:calc(var(--my) * 1%);width:calc(var(--mw) * 1%)}
+  .wa-hero .wa-d{display:none}
+  .wa-hero .wa-m{display:block}
+}
+
+/* ---------- the roles ---------- */
+[data-wm]{--a:1;--l:0}
+/* a block of words or a control: up into place, and up and away */
+html.wt-mo .wm-rise{opacity:calc(var(--a) * (1 - var(--l)));transform:translate3d(0,calc((1 - var(--a)) * 22px - var(--l) * 18px),0)}
+/* a line of a heading, through its own mask (the parent .wm-mask clips it) */
+.wm-mask{display:block;overflow:hidden;padding:0 .14em .1em 0;margin:0 -.14em -.1em 0}
+@supports (overflow:clip){.wm-mask{overflow:clip}}
+html.wt-mo .wm-line{display:block;opacity:calc((.2 + .8 * var(--a)) * (1 - var(--l)));transform:translate3d(0,calc((1 - var(--a)) * 108% - var(--l) * 26px),0)}
+/* a rule or a divider drawn from its start, and taken back */
+html.wt-mo .wm-draw{transform:scaleX(calc(var(--a) * (1 - var(--l))));transform-origin:0 50%}
+/* a picture or a panel uncovered by a soft, uneven brush edge (review/tools/wine-layers.js makes the two masks) */
+html.wt-mo .wm-wipe{-webkit-mask:url("wine-reveal-x.png") no-repeat calc((1 - var(--a)) * 100%) 0 / 300% 100%;mask:url("wine-reveal-x.png") no-repeat calc((1 - var(--a)) * 100%) 0 / 300% 100%}
+html.wt-mo .wm-wipey{-webkit-mask:url("wine-reveal-y.png") no-repeat 0 calc((1 - var(--a)) * 100%) / 100% 300%;mask:url("wine-reveal-y.png") no-repeat 0 calc((1 - var(--a)) * 100%) / 100% 300%}
+
+/* the three layers: the cellar comes out of the depth and stays behind longest; the grape is uncovered from its leaves
+   to its last berries; the glass is set down; on the way out the front layers go faster than the cellar */
+html.wt-mo .wa-cellar{opacity:calc(var(--a) * (1 - var(--l)));transform:translate3d(0,calc(var(--l) * 9%),0) scale(calc(1.07 - .07 * var(--a) - .035 * var(--l)));transform-origin:50% 60%}
+html.wt-mo .wa-grape{opacity:calc(1 - var(--l));transform:translate3d(calc((1 - var(--a)) * -2.5%),calc((1 - var(--a)) * 3% - var(--l) * 20%),0)}
+html.wt-mo .wa-glass{opacity:calc(var(--a) * (1 - var(--l)));transform:translate3d(0,calc((1 - var(--a)) * 4.5% - var(--l) * 12%),0)}
+html.wt-run .wa-l{will-change:transform,opacity}
+
+@media (prefers-reduced-motion:reduce){
+  html.wt-mo [data-wm]{--a:1!important;--l:0!important}
+  html.wt-mo .wm-wipe,html.wt-mo .wm-wipey{-webkit-mask:none;mask:none}
+}
+
+/* The Wine Tours page (wine-tours/, 2026-11-23; the layered opening and the motion of every block 2026-11-24). Markup:
+   review/build-wine.js; words: review/sections/wine-tours.json. Brief and the approved compositions:
+   review/redesign-2026-10-10/refs/wine-tours/ (the third reference: harmadik-referencia-2026-11-24.webp).
+   Loaded after styles.css and system.css, only on this page, after review/src/css/wine-art.css (the composition and the
+   motion roles, shared with the homepage teaser); every rule hangs on .wt-main or a wt- class, so nothing here reaches the
+   header, the phone menu, the footer or another page. Built from the site's own parts:
+     the ground       Carmine's dark sea (system.css's --sea-pic, laid as wide as the page and repeating downward) with
+                      the painterly blue down both edges (page-ground-l/-r.webp), so this page lies on the same sea as the
+                      rest of the site; the opening's composition comes out of that sea, with no panel under it
+     the opening      the heading at the left, the composition (grape -> cellar -> glass and the gold line) in the
+                      middle and below, the introduction and the way to ask at the right; on a phone one column
+     the paper        the films' navy chart paper with its torn edge (film-paper-*-n.webp, review/src/css/film-look.css)
+                      cut in nine round the text, so it is as tall as its words at any width
+     the type         Bodoni Moda (headings, its true italic), EB Garamond (reading), Jost (labels, buttons)
+   Motion: review/src/js/wine-scene.js, both ways with the scroll (the opening comes in by itself first). Without it, or
+   with reduced motion, everything simply stands, whole. */
+
+body.wine-page{background:#061b28;color:#f3e8d2}
+.wt-main{--wt-ink:#f3e8d2;--wt-ink-2:rgba(243,232,210,.84);--wt-brass:#d8bd84;--wt-gold:#b99658;--wt-line:rgba(201,169,104,.34);--wt-wrap:1240px;--wt-gut:var(--gutter,clamp(20px,5vw,64px));
+  --pg-reach:clamp(14px,max(5vw - 8px,(100vw - 1112px)/2 - 14px),190px);--pg-band:calc(var(--pg-reach)*1.084);
+  display:block;position:relative;isolation:isolate;color:var(--wt-ink);
+  background-color:var(--navy-800,#061b28);background-image:url("page-ground-l.webp"),url("page-ground-r.webp"),var(--sea-pic,none);
+  background-repeat:repeat-y,repeat-y,repeat-y;background-size:var(--pg-band) auto,var(--pg-band) auto,var(--sea-size,max(100%,1920px) auto);background-position:left top,right top,50% 0}
+@supports (overflow:clip){.wt-main{overflow:clip}}
+.wt-main em{font-style:italic}
+.wt-main :focus-visible{outline-color:var(--wt-brass)}
+.wt-wrap{max-width:var(--wt-wrap);margin:0 auto;padding:0 var(--wt-gut)}
+.wt-h2{color:var(--wt-ink)}
+.wt-h2 em{display:block}
+.wt-p{margin:clamp(16px,1.6vw,22px) 0 0;font:400 clamp(17px,1.22vw,18.5px)/1.62 var(--serif);color:var(--wt-ink-2);text-wrap:pretty}
+.wt-btn{gap:14px;white-space:normal;text-align:center}
+.wt-cta{margin:clamp(28px,3vw,40px) 0 0}
+/* a divider that can be drawn (in place of a border) */
+.wt-div{display:block;height:1px;background:var(--wt-line)}
+
+/* ---------- 1. the opening: the heading, the composition, the introduction and the way to ask ---------- */
+.wt-hero{position:relative;display:flex;flex-direction:column;min-height:max(640px,100vh);min-height:max(640px,100svh);padding:calc(var(--nav-h,76px) + clamp(20px,3.8vh,46px)) 0 clamp(74px,10.5vh,108px)}
+.wt-hero-in{flex:1 0 auto;width:100%;max-width:1440px;margin:0 auto;padding:0 var(--wt-gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.wt-h1{grid-area:1 / 1 / 2 / 2;align-self:start;position:relative;z-index:5;margin:0;text-align:left;font-weight:400;color:var(--wt-ink)}
+.wt-h1-a{display:block;font:400 clamp(44px,5.3vw,84px)/1.02 var(--display);letter-spacing:-.02em;font-optical-sizing:auto;white-space:nowrap}
+.wt-h1-a em{margin-top:.02em}
+/* the display face has no kerning pair for W and i: the W's right foot leaves a hole at the start of the heading */
+.wt-h1-a .wm-mask:first-child .wm-line{display:block}
+.wt-h1-a .wm-mask:first-child .wm-line::first-letter{letter-spacing:-.075em}
+.wt-h1-rule{display:block;width:48px;height:1px;margin:clamp(18px,2vw,28px) 0 0;background:var(--wt-gold)}
+.wt-h1-b{display:block;max-width:15em;margin:clamp(12px,1.3vw,18px) 0 0;font:italic 400 clamp(19px,1.62vw,26px)/1.3 var(--serif);letter-spacing:.004em;color:var(--wt-brass);text-wrap:balance}
+/* the composition: below and between the words, never under them (its empty corners are where they stand) */
+.wt-hero .wa-hero{grid-area:1 / 1 / 3 / 3;align-self:end;justify-self:center;z-index:1;width:min(100%,1520px,calc((100svh - var(--nav-h,76px) - 150px) * 2))}
+.wt-intro{grid-area:1 / 2 / 2 / 3;justify-self:end;align-self:start;position:relative;z-index:5;width:min(17.5em,30vw);margin-top:clamp(8px,2vh,26px)}
+.wt-rule{display:block;width:46px;height:1px;margin:0 0 clamp(16px,1.8vw,24px);background:var(--wt-gold)}
+.wt-lede{margin:0;font:400 clamp(18px,1.5vw,23px)/1.46 var(--serif);color:var(--wt-ink);text-wrap:pretty}
+.wt-intro .wt-cta{margin-top:clamp(22px,2.4vw,32px)}
+/* "Beyond the tasting room": the way down, in the reference's hand, the line running on from it */
+.wt-cue{position:absolute;z-index:5;left:max(var(--wt-gut),calc((100% - 1440px) / 2 + var(--wt-gut)));bottom:clamp(18px,3.4vh,36px);margin:0}
+.wt-cue a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;min-height:44px;font:italic 400 clamp(22px,1.9vw,30px)/1.1 var(--display);letter-spacing:-.004em;color:var(--wt-brass);text-decoration:none}
+.wt-cue a:hover,.wt-cue a:focus-visible{color:#f0d9a6}
+.wt-cue .wt-down{width:12px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.4}
+.wt-swash{position:absolute;left:-4px;top:calc(100% - 18px);width:clamp(230px,21vw,320px);height:auto;overflow:visible;pointer-events:none}
+.wt-swash path,.wt-under path{fill:none;stroke:var(--wt-gold);stroke-width:1.3;stroke-linecap:round}
+
+/* ---------- 2. beyond the tasting room: the cellar, and the words on the navy paper ---------- */
+.wt-beyond{position:relative;display:flex;align-items:center;min-height:clamp(640px,62vw,900px);padding:clamp(70px,8vw,120px) 0}
+/* the cellar comes out of the sea and goes back into it: its top and foot let go softly, no line across the page */
+.wt-cellar{position:absolute;inset:0;z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 13%,#000 82%,transparent)}
+.wt-cellar img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.wt-cellar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,27,40,.38),rgba(6,27,40,0) 48%)}
+.wt-beyond-in{width:100%;max-width:1360px;margin:0 auto;padding:0 var(--wt-gut)}
+/* the paper: the films' navy chart sheet in nine slices round the text (its height is the text's) */
+.wt-paper{--rim:28px;--cut:60;position:relative;isolation:isolate;max-width:560px;padding:clamp(40px,3.8vw,58px) clamp(36px,3.4vw,54px) clamp(46px,4.2vw,64px);color:var(--wt-ink)}
+.wt-paper::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border:var(--rim) solid transparent;
+  border-image-source:url("film-paper-page-n.webp");border-image-slice:var(--cut) fill;border-image-width:var(--rim);border-image-outset:0;border-image-repeat:stretch;
+  background:linear-gradient(#0f2a40,#0f2a40) 50% 50%/calc(100% - var(--rim) * 1.6) calc(100% - var(--rim) * 1.6) no-repeat border-box;
+  filter:drop-shadow(0 22px 30px rgba(0,8,14,.55)) drop-shadow(0 2px 3px rgba(0,8,14,.4))}
+.wt-paper .kicker{margin:0 0 18px}
+.wt-pull{margin:clamp(20px,2vw,28px) 0 0;font:italic 400 clamp(19px,1.6vw,23px)/1.42 var(--serif);color:var(--wt-ink)}
+.wt-pull span{display:block}
+.wt-paper .wt-p{color:var(--wt-ink)}
+
+/* ---------- 3. a day with us, and where you'll stay ---------- */
+.wt-days{padding:clamp(90px,9vw,150px) 0 clamp(50px,6vw,90px)}
+.wt-days-in{max-width:var(--wt-wrap);margin:0 auto;padding:0 var(--wt-gut);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,110px);align-items:center}
+.wt-list{max-width:33em;margin:clamp(30px,3vw,44px) 0 0;padding:0;list-style:none}
+.wt-list li{position:relative;padding:18px 0 19px 30px;font:400 clamp(17px,1.3vw,19.5px)/1.52 var(--serif);color:var(--wt-ink);text-wrap:pretty}
+.wt-list li::before{content:"";position:absolute;left:4px;top:calc(18px + .74em);width:5px;height:5px;background:var(--brass-400,#c9a968);transform:rotate(45deg)}
+.wt-list li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--wt-line);transform-origin:0 50%}
+.wt-stay{--rim:30px;max-width:none}
+
+/* ---------- 4. regions, and Verona ---------- */
+.wt-regions{padding:clamp(50px,6vw,90px) 0 clamp(30px,4vw,56px)}
+.wt-regions .wt-h2{padding-bottom:clamp(18px,2vw,26px)}
+.wt-region-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,110px);row-gap:24px;margin:0;padding:clamp(24px,2.6vw,36px) 0;list-style:none}
+.wt-h3{margin:0;font:400 clamp(24px,2.3vw,34px)/1.15 var(--display);letter-spacing:-.006em;color:var(--wt-ink);text-wrap:balance}
+.wt-region-list .wt-p,.wt-inset .wt-p{margin-top:10px}
+.wt-inset{padding:clamp(22px,2.4vw,32px) 0 clamp(26px,2.8vw,40px)}
+.wt-it{font-style:italic}
+
+/* ---------- 5. how it works (three steps on one fine line), and the way to ask ---------- */
+.wt-plan{padding:clamp(40px,5vw,70px) 0 clamp(100px,11vw,160px)}
+.wt-plan-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.wt-how{padding-right:clamp(30px,5vw,80px)}
+.wt-steps{position:relative;margin:clamp(18px,2vw,26px) 0 0;padding:0;list-style:none}
+.wt-steps li{position:relative;display:grid;grid-template-columns:3.9em minmax(0,1fr);align-items:baseline;padding:18px 0 19px;font:400 clamp(17px,1.35vw,20px)/1.46 var(--serif);color:var(--wt-ink);text-wrap:pretty}
+.wt-steps li::before{content:"";position:absolute;left:1px;top:calc(18px + .5em);width:6px;height:6px;background:var(--wt-gold);transform:rotate(45deg);box-shadow:0 0 0 3px #071d2c}
+.wt-steps li::after{content:"";position:absolute;left:1.6em;right:0;bottom:0;height:1px;background:var(--wt-line);transform-origin:0 50%}
+/* the line joining 01, 02 and 03: each step draws the stretch down to the next one's node */
+.wt-steps li:not(:last-child) .wt-n::before{content:"";position:absolute;left:3.5px;top:34px;bottom:-25px;width:1px;background:linear-gradient(var(--wt-gold),rgba(185,150,88,.55));transform-origin:50% 0}
+.wt-n{padding-left:1.15em;font:500 12px/1 var(--body);letter-spacing:.2em;font-variant-numeric:lining-nums tabular-nums;color:var(--wt-brass)}
+.wt-go{display:flex;flex-direction:column;justify-content:center;padding-left:clamp(30px,5vw,80px);border-left:1px solid var(--wt-line)}
+.wt-under{display:block;width:min(300px,80%);height:auto;margin:6px 0 0 -2px;overflow:visible}
+.wt-go .wt-cta{margin-top:clamp(20px,2.2vw,30px)}
+.wt-more{display:flex;flex-wrap:wrap;align-items:center;gap:0 34px;margin:16px 0 0}
+.wt-more .tlink{color:var(--wt-brass)}
+
+/* ---------- the page's own movements (the roles are in wine-art.css) ---------- */
+/* before the motion script has taken over, the opening waits unseen (only while html.wt-mo: see build-wine.js's <head>) */
+html.wt-mo:not(.wt-run) .wt-hero [data-wm]{--a:0}
+html.wt-mo:not(.wt-run) .wt-hero path[data-wm],html.wt-mo:not(.wt-run) .wt-hero .wa-grape{opacity:0}
+/* the cellar picture: a slow drift of its crop as the section passes, settling as it arrives */
+html.wt-mo .wt-cellar img{opacity:calc(.3 + .7 * var(--a));transform:translate3d(0,calc((var(--P,.5) - .5) * -7%),0) scale(calc(1.13 - .05 * var(--a)))}
+/* the day's points: the line, then its gold mark and its divider drawn */
+html.wt-mo .wm-item{opacity:calc(var(--a) * (1 - var(--l)));transform:translate3d(0,calc((1 - var(--a)) * 16px - var(--l) * 14px),0)}
+html.wt-mo .wt-list li::before{transform:rotate(45deg) scale(var(--a))}
+html.wt-mo .wt-list li::after{transform:scaleX(var(--a))}
+/* the stay paper: uncovered from its top by the brush edge, then its words */
+html.wt-mo .wt-stay{opacity:calc(1 - var(--l))}
+/* the three steps: the joining line runs down as the steps arrive, each node, number, words and divider together */
+html.wt-mo .wt-steps .wt-n::before{transform:scaleY(var(--a))}
+html.wt-mo .wm-step{opacity:calc(var(--a) * (1 - var(--l)));transform:translate3d(0,calc((1 - var(--a)) * 14px - var(--l) * 12px),0)}
+html.wt-mo .wm-step::before{transform:rotate(45deg) scale(var(--a))}
+html.wt-mo .wm-step::after{transform:scaleX(var(--a))}
+
+/* ---------- narrower ---------- */
+/* a tablet held upright (an iPad Pro 12.9 at 1024 x 1366): the wide layout, but the opening as tall as its composition, not
+   the whole screen (the composition is as wide as the page, so a full-height opening left an empty band above it) */
+@media (min-width:901px) and (orientation:portrait){
+  .wt-hero{min-height:0}
+}
+@media (max-width:1100px){
+  .wt-h1-a{font-size:clamp(42px,5.4vw,60px)}
+  .wt-intro{width:min(16.5em,33vw)}
+}
+@media (max-width:900px){
+  .wt-hero{min-height:0;padding:calc(var(--nav-h,76px) + clamp(24px,6vw,42px)) 0 clamp(34px,8vw,54px)}
+  .wt-hero-in{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .wt-h1{text-align:center}
+  .wt-h1,.wt-intro,.wt-hero .wa-hero{align-self:center}   /* the wide screen's grid placement would hold them to one side of the column */
+  .wt-h1-a{font-size:clamp(44px,12.4vw,72px);white-space:normal}
+  .wt-h1-rule{margin:clamp(14px,3.6vw,20px) auto 0}
+  .wt-h1-b{max-width:16em;margin:clamp(10px,2.6vw,14px) auto 0;font-size:clamp(19px,5vw,25px)}
+  .wt-hero .wa-hero{width:min(100%,600px,calc((100svh - 64px) * 1.111));margin:clamp(10px,3vw,22px) auto 0}
+  .wt-intro{width:auto;max-width:26em;margin-top:clamp(10px,3vw,20px)}
+  .wt-rule{margin-left:auto;margin-right:auto}
+  .wt-cue{position:relative;left:auto;bottom:auto;margin:clamp(18px,5vw,30px) 0 clamp(14px,4vw,22px)}
+  .wt-swash{left:50%;width:min(260px,70vw);transform:translateX(-50%)}
+  .wt-beyond{display:block;min-height:0;padding:0}
+  .wt-cellar{position:relative;inset:auto;z-index:0;aspect-ratio:3 / 2;-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 78%,transparent)}
+  .wt-cellar img{object-position:62% 50%}
+  .wt-cellar::after{content:none}
+  .wt-beyond-in{position:relative;margin-top:-54px;padding:0 max(0px,calc(var(--wt-gut) - 18px))}
+  .wt-paper{--rim:22px;--cut:58;max-width:none}
+  .wt-paper::before{border-image-source:url("film-paper-tall-n.webp")}
+  .wt-days{padding-top:clamp(60px,12vw,90px)}
+  .wt-days-in{grid-template-columns:minmax(0,1fr);row-gap:clamp(40px,9vw,64px)}
+  .wt-region-list{grid-template-columns:minmax(0,1fr)}
+  .wt-plan-in{grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .wt-how{padding-right:0}
+  .wt-go{padding:40px 0 0;border-left:0;border-top:1px solid var(--wt-line)}
+}
+@media (max-width:420px){
+  .wt-paper{padding:40px 26px 48px}
+  .wt-list li{padding-left:24px}
+  .wt-steps li{grid-template-columns:3.4em minmax(0,1fr)}
+}
+/* a phone on its side: the composition no taller than the screen, the words beside nothing */
+@media (max-width:900px) and (orientation:landscape) and (max-height:500px){
+  .wt-hero .wa-hero{width:min(100%,calc((100svh - 40px) * 1.111))}
+}
+@media print{.wt-main{background:#fff;color:#000}.wt-cellar,.wt-cue,.wa{display:none}.wt-paper::before{content:none}.wt-main *{color:#000!important}}
