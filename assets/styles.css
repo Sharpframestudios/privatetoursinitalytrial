@@ -862,6 +862,24 @@ footer.site-foot .foot-brand .btn:focus-visible{background:#c9a968;border-color:
 @media (max-width:700px){.foot-bar .wrap{flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:12px}.foot-bar .foot-bottom{padding-top:0}.foot-bar .foot-credit{align-self:center;margin-top:4px}}
 @media (prefers-reduced-motion:reduce){footer.site-foot{--f1:1!important;--f2:1!important;--f3:1!important;--f4:1!important;--fl:1!important}}
 
+/* (2026-12-03) the cookie choice (assets/consent.js): "Cookie settings" in the footer's legal line, set as its links are,
+   and the question itself, a small map-blue card at the bottom left (the width of the screen on a phone), under the header */
+.foot-cookies{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:500 11px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#e6d1a2;cursor:pointer;transition:color .3s}
+.foot-cookies[hidden]{display:none}
+@media (hover:hover){.foot-cookies:hover{color:#fbf6ea}}
+.consent{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:min(400px,calc(100vw - 32px));padding:18px 22px 20px;border:1px solid rgba(216,189,132,.45);border-radius:3px;background:#0b243d;box-shadow:0 18px 50px rgba(2,10,18,.55);color:var(--text-secondary);opacity:0;transform:translateY(12px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.consent.is-in{opacity:1;transform:none}
+.consent[hidden]{display:none}
+.consent-label{margin:0 0 8px;font:500 11px/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.consent-text{margin:0;font:300 15px/1.55 var(--body);color:var(--text-secondary)}
+.consent-text a{color:#e6d1a2;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.consent-buttons{display:flex;gap:12px;margin-top:16px}
+.consent-buttons button{flex:1 1 0;min-height:44px;padding:0 16px;border:1px solid var(--brass);border-radius:3px;background:rgba(6,27,40,.34);color:var(--accent);font:500 11.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background-color .3s,color .3s}
+@media (hover:hover){.consent-text a:hover,.consent-buttons button:hover{color:#fbf6ea}.consent-buttons button:hover{background:rgba(216,189,132,.12)}}
+.consent :focus-visible{outline:2px solid #e6d1a2;outline-offset:2px}
+@media (max-width:700px){.consent{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:auto;padding:16px 18px 18px}.consent-text{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.consent{transition:none;transform:none}}
+
 
 /* ---------- additions ---------- */
 .section-head.center{text-align:center;margin-inline:auto;justify-items:center}
