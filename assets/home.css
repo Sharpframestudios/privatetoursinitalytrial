@@ -2493,6 +2493,10 @@ html:not(.js) .fq-short,html:not(.js) .fq-card-close{display:none}
 .fq-terms-list li::before{top:calc(12px + .76em - 2.5px)}
 .faq-term{font-weight:500;color:var(--fq-ink)}
 .faq-policy-foot{margin:0;padding-top:14px;border-top:1px solid var(--fq-line);font:italic 400 15.5px/1.5 var(--serif);color:var(--fq-ink-2);text-wrap:pretty}
+/* (2026-12-03) the words "Cancellation Policy page" link to the full policy, /cancellation-policy/ */
+.faq-policy-foot a{color:var(--faq-brass);text-decoration:underline;text-decoration-color:rgba(216,189,132,.55);text-decoration-thickness:1px;text-underline-offset:.24em;transition:color .2s ease}
+.faq-policy-foot a:hover{color:var(--fq-ink)}
+.faq-policy-foot a:focus-visible{outline:2px solid var(--faq-brass);outline-offset:3px;border-radius:2px}
 .fq-card-go{margin:clamp(10px,1.2vw,16px) 0 0;padding-top:12px;border-top:1px solid var(--fq-line)}
 .fq-terms .fq-card-go{border-top:0;padding-top:4px}
 .fq-card .tlink{min-height:44px;color:var(--faq-brass);font-family:var(--serif);font-style:italic;font-size:16.5px;letter-spacing:0;text-transform:none}
